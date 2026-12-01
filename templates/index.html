@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 16px;
+            font-family: Arial, sans-serif;
+            background: #f2f6fb;
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #153e75;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 28px;
+        }
+
+        h2 {
+            font-size: 18px;
+            color: #153e75;
+            border-bottom: 1px solid #dbe4ef;
+            padding-bottom: 9px;
+            margin: 26px 0 18px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #93c5fd;
+            border-color: #2563eb;
+        }
+
+        .hint {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            margin-top: 28px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #1763b6;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #124d90;
+        }
+
+        .result, .error {
+            margin-top: 22px;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .result {
+            background: #e8f5e9;
+            color: #166534;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .disclaimer {
+            margin-top: 22px;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                padding: 21px 16px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Heart Disease Prediction</h1>
+
+    <p class="subtitle">
+        Enter the 20 independent features to generate a model prediction.
+    </p>
+
+    <form method="POST" action="/">
+
+        <h2>Personal and Clinical Information</h2>
+
+        <div class="grid">
+
+            <!-- 1. Age -->
+            <div>
+                <label for="Age">1. Age</label>
+                <input type="number" id="Age" name="Age"
+                       min="1" max="120" step="any" required>
+            </div>
+
+            <!-- 2. Gender -->
+            <div>
+                <label for="Gender">2. Gender</label>
+                <select id="Gender" name="Gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                </select>
+            </div>
+
+            <!-- 3. Blood Pressure -->
+            <div>
+                <label for="Blood_Pressure">3. Blood Pressure</label>
+                <input type="number" id="Blood_Pressure"
+                       name="Blood_Pressure" step="any" required>
+            </div>
+
+            <!-- 4. Cholesterol Level -->
+            <div>
+                <label for="Cholesterol_Level">4. Cholesterol Level</label>
+                <input type="number" id="Cholesterol_Level"
+                       name="Cholesterol_Level" step="any" required>
+            </div>
+
+            <!-- 5. Exercise Habits -->
+            <div>
+                <label for="Exercise_Habits">5. Exercise Habits</label>
+                <select id="Exercise_Habits" name="Exercise_Habits" required>
+                    <option value="">Select Level</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+            </div>
+
+            <!-- 6. Smoking -->
+            <div>
+                <label for="Smoking">6. Smoking</label>
+                <select id="Smoking" name="Smoking" required>
+                    <option value="">Select</option>
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                </select>
+            </div>
+
+            <!-- 7. Family Heart Disease -->
+            <div>
+                <label for="Family_Heart_Disease">
+                    7. Family Heart Disease
+                </label>
+                <select id="Family_Heart_Disease"
+                        name="Family_Heart_Disease" required>
+                    <option value="">Select</option>
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                </select>
+            </div>
+
+            <!-- 8. Diabetes -->
+            <div>
+                <label for="Diabetes">8. Diabetes</label>
+                <select id="Diabetes" name="Diabetes" required>
+                    <option value="">Select</option>
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                </select>
+            </div>
+
+            <!-- 9. BMI -->
+            <div>
+                <label for="BMI">9. BMI</label>
+                <input type="number" id="BMI" name="BMI"
+                       min="0" step="any" required>
+            </div>
+
+            <!-- 10. High Blood Pressure -->
+            <div>
+                <label for="High_Blood_Pressure">
+                    10. High Blood Pressure
+                </label>
+                <select id="High_Blood_Pressure"
+                        name="High_Blood_Pressure" required>
+                    <option value="">Select</option>
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                </select>
+            </div>
+
+            <!-- 11. Low HDL Cholesterol -->
+            <div>
+                <label for="Low_HDL_Cholesterol">
+                    11. Low HDL Cholesterol
+                </label>
+                <select id="Low_HDL_Cholesterol"
+                        name="Low_HDL_Cholesterol" required>
+                    <option value="">Select</option>
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                </select>
+            </div>
+
+            <!-- 12. High LDL Cholesterol -->
+            <div>
+                <label for="High_LDL_Cholesterol">
+                    12. High LDL Cholesterol
+                </label>
+                <select id="High_LDL_Cholesterol"
+                        name="High_LDL_Cholesterol" required>
+                    <option value="">Select</option>
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                </select>
+            </div>
+
+            <!-- 13. Alcohol Consumption -->
+            <div>
+                <label for="Alcohol_Consumption">
+                    13. Alcohol Consumption
+                </label>
+                <select id="Alcohol_Consumption"
+                        name="Alcohol_Consumption" required>
+                    <option value="">Select Level</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+            </div>
+
+            <!-- 14. Stress Level -->
+            <div>
+                <label for="Stress_Level">14. Stress Level</label>
+                <select id="Stress_Level" name="Stress_Level" required>
+                    <option value="">Select Level</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+            </div>
+
+            <!-- 15. Sleep Hours -->
+            <div>
+                <label for="Sleep_Hours">15. Sleep Hours</label>
+                <input type="number" id="Sleep_Hours"
+                       name="Sleep_Hours" min="0" max="24"
+                       step="any" required>
+            </div>
+
+            <!-- 16. Sugar Consumption -->
+            <div>
+                <label for="Sugar_Consumption">
+                    16. Sugar Consumption
+                </label>
+                <select id="Sugar_Consumption"
+                        name="Sugar_Consumption" required>
+                    <option value="">Select Level</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+            </div>
+
+            <!-- 17. Triglyceride Level -->
+            <div>
+                <label for="Triglyceride_Level">
+                    17. Triglyceride Level
+                </label>
+                <input type="number" id="Triglyceride_Level"
+                       name="Triglyceride_Level" step="any" required>
+            </div>
+
+            <!-- 18. Fasting Blood Sugar -->
+            <div>
+                <label for="Fasting_Blood_Sugar">
+                    18. Fasting Blood Sugar
+                </label>
+                <input type="number" id="Fasting_Blood_Sugar"
+                       name="Fasting_Blood_Sugar" step="any">
+                <div class="hint">
+                    Optional. Dataset median is used if blank.
+                </div>
+            </div>
+
+            <!-- 19. CRP Level -->
+            <div>
+                <label for="CRP_Level">19. CRP Level</label>
+                <input type="number" id="CRP_Level"
+                       name="CRP_Level" step="any" required>
+            </div>
+
+            <!-- 20. Homocysteine Level -->
+            <div>
+                <label for="Homocysteine_Level">
+                    20. Homocysteine Level
+                </label>
+                <input type="number" id="Homocysteine_Level"
+                       name="Homocysteine_Level" step="any" required>
+            </div>
+
+        </div>
+
+        <button type="submit">
+            Predict Heart Disease Status
+        </button>
+
+    </form>
+
+    <!-- Prediction Result -->
+    {% if prediction %}
+        <div class="result">
+            {{ prediction }}
+        </div>
+    {% endif %}
+
+    <!-- Error Message -->
+    {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <p class="disclaimer">
+        Educational demonstration only. This prediction is generated
+        by a machine-learning model and is not a medical diagnosis
+        or a substitute for professional medical advice.
+    </p>
+
+</div>
+
+</body>
+</html>
